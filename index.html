@@ -880,9 +880,8 @@ renderEvents();
 <script>
 /* ============ CONCIERGE CONFIG — edit these freely ============ */
 const CC_CFG = {
-  /* TODO: paste your PUBLIC Calendly link (the "Copy link" button on your meeting type).
-     Example: 'https://calendly.com/getmonieproductions/consult'  */
-  calendly: 'https://calendly.com/REPLACE-WITH-YOUR-LINK',
+  /* Public Calendly link for the 30-minute consult call. */
+  calendly: 'https://calendly.com/montrell-shakesnider/30min',
   /* Completion perk for building + sending today (value-add, not a discount). Weddings only. */
   incentive: 'a complimentary engagement mini-session',
   /* "See the work" proof link — points at the public YouTube reel playlist. */
@@ -1139,7 +1138,7 @@ const CC = (() => {
     const hasCal = CC_CFG.calendly && !/REPLACE/i.test(CC_CFG.calendly);
     const opts = [];
     if(hasCal) opts.push({label:'<span class="material-symbols-outlined align-middle text-[16px] mr-1">event</span>Book my consult', full:true, cls:'!border-primary !text-primary', onClick:()=>{ track('call'); window.open(CC_CFG.calendly,'_blank','noopener'); }});
-    else opts.push({label:'<span class="material-symbols-outlined align-middle text-[16px] mr-1">call</span>Call or text 337-356-2331', full:true, cls:'!border-primary !text-primary', onClick:()=>{ track('call'); location.href='tel:+13373562331'; }});
+    opts.push({label:'<span class="material-symbols-outlined align-middle text-[16px] mr-1">call</span>Call or text 337-356-2331', full:true, cls:'!border-primary !text-primary', onClick:()=>{ track('call'); location.href='tel:+13373562331'; }});
     opts.push({label:'Email me my quote too', onClick:()=>emailQuote(true)});
     opts.push({label:'I\'m all set', onClick:()=>{ user('All set'); bot('Wonderful — talk soon! 💛'); clearInput(); }});
     chips(opts);
