@@ -5,6 +5,37 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>GET MONIE PRODUCTIONS | Your Canvas</title>
 <meta name="description" content="Get Monie Productions — cinematic photography & videography for weddings, portraits, events, and brands across Acadiana. Build your own package."/>
+<link rel="canonical" href="https://blanflin.github.io/package-builder/"/>
+<link rel="icon" type="image/jpeg" href="assets/logo/gm-monogram.jpg"/>
+<meta name="theme-color" content="#121414"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Get Monie Productions"/>
+<meta property="og:title" content="Get Monie Productions — Cinematic Photo &amp; Video, Acadiana"/>
+<meta property="og:description" content="Weddings, portraits, events, and brands. Build your own package — pick a base, add only what you want."/>
+<meta property="og:url" content="https://blanflin.github.io/package-builder/"/>
+<meta property="og:image" content="https://blanflin.github.io/package-builder/assets/gallery/wedding-arch.jpg"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Get Monie Productions — Cinematic Photo &amp; Video, Acadiana"/>
+<meta name="twitter:image" content="https://blanflin.github.io/package-builder/assets/gallery/wedding-arch.jpg"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Get Monie Productions",
+  "description": "Cinematic photography & videography for weddings, portraits, events, and brands across Acadiana.",
+  "url": "https://blanflin.github.io/package-builder/",
+  "email": "getmonieproductions@gmail.com",
+  "telephone": "+13373562331",
+  "image": "https://blanflin.github.io/package-builder/assets/logo/gm-logo-full.jpg",
+  "areaServed": "Acadiana, Louisiana",
+  "priceRange": "$$",
+  "sameAs": [
+    "https://www.facebook.com/GetMonieProductions/",
+    "https://www.instagram.com/qmoniep/",
+    "https://www.youtube.com/playlist?list=PLaBGc1dfIKtSF7ybUANh37c_6wV055FfQ"
+  ]
+}
+</script>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&amp;family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
@@ -86,6 +117,41 @@
   @media (max-width: 768px) { .m-wide { grid-column: span 1; } }
   .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.9s ease, transform 0.9s ease; }
   .reveal.in { opacity: 1; transform: none; }
+  nav.glass-panel { background: rgba(18, 20, 20, 0.85); }  /* readable over white photos */
+  /* ===== Hero + film ===== */
+  .hero { position: relative; min-height: min(88vh, 860px); display: flex; align-items: flex-end; overflow: hidden; }
+  .hero-film { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(to top, transparent, #000 22%); mask-image: linear-gradient(to top, transparent, #000 22%); }
+  .hero-film img, .hero-film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero-film video { opacity: 0; transition: opacity .4s ease; }
+  .hero-film video.on { opacity: 1; }
+  .hero-film::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to top, #0d0d0d 0%, rgba(13,13,13,.78) 32%, rgba(13,13,13,.12) 68%, rgba(13,13,13,.25) 100%),
+                linear-gradient(to right, rgba(13,13,13,.6), transparent 62%); }
+  .hero-copy { position: relative; width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 5rem 3.25rem; display: grid; gap: 1.25rem; }
+  .hero-copy h1 { font-size: clamp(2.5rem, 5vw, 5rem); line-height: .98; letter-spacing: -.02em; }
+  #hero-pause, #titles-pause { position: absolute; right: 1.25rem; top: 1.25rem; width: 44px; height: 44px; border-radius: 50%; color: #e2e2e2; background: rgba(0,0,0,.45); border: 1px solid rgba(226,226,226,.3); }
+  #hero-pause:hover, #titles-pause:hover { border-color: #e7bf9a; color: #e7bf9a; }
+  .film-frame { position: relative; display: block; width: 100%; aspect-ratio: 1280 / 616; overflow: hidden; border-radius: 8px; background: #000; }
+  .film-frame.playing { aspect-ratio: 16 / 9; }
+  .film-frame img, .film-frame iframe, .film-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+  .film-badge { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; display: grid; place-items: center; background: #e7bf9a; color: #432b11; transition: transform .2s ease; }
+  .film-badge .material-symbols-outlined { font-size: 48px; }
+  .film-frame:hover .film-badge { transform: scale(1.06); }
+  a:focus-visible, button:focus-visible { outline: 2px solid #e7bf9a; outline-offset: 3px; }
+  @media (max-width: 768px) {
+    .hero { display: block; min-height: 0; }
+    .hero-film { position: relative; inset: auto; aspect-ratio: 1; max-height: 62vh; width: 100%; }
+    .hero-film { -webkit-mask-image: linear-gradient(to top, transparent 4%, #000 40%); mask-image: linear-gradient(to top, transparent 4%, #000 40%); }
+    .hero-film::after { background: none; }
+    .hero-copy { padding: 0 1.25rem 1rem; margin-top: -2.25rem; gap: 1.1rem; }
+    .film-badge { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
+    .film-badge .material-symbols-outlined { font-size: 38px; }
+  }
+  /* Touch screens have no hover: show gallery color and captions all the time */
+  @media (hover: none) {
+    #gallery-grid img { filter: none; }
+    #gallery-grid .gitem > div { opacity: 1; background: linear-gradient(to top, rgba(0,0,0,.75), transparent 40%); padding: 1rem; }
+  }
   /* Builder */
   .opt-card { transition: all 0.25s ease; cursor: pointer; }
   .opt-card[aria-pressed="true"], .opt-card.sel {
@@ -131,40 +197,62 @@
       <img src="assets/logo/gm-monogram.jpg" alt="Get Monie Productions" class="w-11 h-9 object-cover rounded-sm border border-primary/30"/>
       <span class="font-display text-primary text-lg md:text-xl font-bold tracking-tight leading-none">GET MONIE<span class="block text-[9px] tracking-[0.3em] text-on-surface-variant font-body font-bold">PRODUCTIONS</span></span>
     </a>
-    <div class="hidden lg:flex items-center space-x-10">
+    <div class="hidden xl:flex items-center space-x-8 whitespace-nowrap">
+      <a class="text-on-surface-variant text-label-caps hover:text-primary transition-colors" href="#film">FILMS</a>
       <a class="text-on-surface-variant text-label-caps hover:text-primary transition-colors" href="#gallery">GALLERY</a>
       <a class="text-on-surface-variant text-label-caps hover:text-primary transition-colors" href="#services">SERVICES</a>
-      <a class="text-on-surface-variant text-label-caps hover:text-primary transition-colors" href="#builder">BUILD A PACKAGE</a>
       <a class="text-on-surface-variant text-label-caps hover:text-primary transition-colors" href="#process">PROCESS</a>
       <a class="text-on-surface-variant text-label-caps hover:text-primary transition-colors" href="order.html">SPORTS &amp; PHOTOS</a>
       <a class="text-on-surface-variant text-label-caps hover:text-primary transition-colors" href="#contact">CONTACT</a>
     </div>
-    <a href="#builder" class="border border-primary text-primary text-label-caps px-6 py-3 hover:bg-primary/10 transition-all active:scale-95">BUILD YOUR PACKAGE</a>
+    <div class="flex items-center gap-3">
+      <a href="#builder" class="hidden sm:inline-block whitespace-nowrap border border-primary text-primary text-label-caps px-6 py-3 hover:bg-primary/10 transition-all active:scale-95">BUILD YOUR PACKAGE</a>
+      <button id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="xl:hidden text-primary p-2 -mr-2"><span class="material-symbols-outlined text-3xl" id="nav-toggle-icon">menu</span></button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="hidden xl:hidden max-w-container-max mx-auto border-t border-outline-variant/50 mt-4 pt-5 pb-3 flex flex-col gap-5">
+    <a class="text-on-surface-variant text-label-caps hover:text-primary transition-colors" href="#film">FILMS</a>
+    <a class="text-on-surface-variant text-label-caps hover:text-primary transition-colors" href="#gallery">GALLERY</a>
+    <a class="text-on-surface-variant text-label-caps hover:text-primary transition-colors" href="#services">SERVICES</a>
+    <a class="text-primary text-label-caps" href="#builder">BUILD A PACKAGE</a>
+    <a class="text-on-surface-variant text-label-caps hover:text-primary transition-colors" href="#process">PROCESS</a>
+    <a class="text-on-surface-variant text-label-caps hover:text-primary transition-colors" href="order.html">SPORTS &amp; PHOTOS</a>
+    <a class="text-on-surface-variant text-label-caps hover:text-primary transition-colors" href="#contact">CONTACT</a>
   </div>
 </nav>
 
 <!-- ===== HERO ===== -->
-<header id="top" class="relative min-h-[92vh] flex items-center justify-center overflow-hidden px-5 md:px-20 py-24">
-  <div class="relative z-10 flex flex-col items-center text-center">
-    <div class="glass-panel p-3 md:p-4 rounded-lg mb-10 group">
-      <img src="assets/logo/gm-collage.jpg" alt="Get Monie Productions logo" class="w-48 md:w-64 rounded drop-shadow-[0_0_18px_rgba(231,191,154,0.35)] group-hover:scale-105 transition-transform duration-700"/>
-    </div>
-    <span class="text-primary text-label-caps mb-5">YOUR CANVAS · CAPTURED</span>
-    <h1 class="font-display text-5xl md:text-display-xl text-primary mb-6 max-w-4xl tracking-tight leading-none">
-      EVERY MOMENT,<br/>A MASTERPIECE
-    </h1>
-    <p class="text-body-lg text-on-surface-variant max-w-2xl mb-10">
-      Cinematic photography and videography for the people of Acadiana — weddings, portraits, events, and brands. Light, story, and detail, treated like art.
+<header id="top" class="hero">
+  <div class="hero-film" aria-hidden="true">
+    <picture>
+      <source media="(max-width: 768px)" srcset="assets/film/hero-square.jpg?v=3"/>
+      <img src="assets/film/hero-wide.jpg?v=3" alt="" fetchpriority="high"/>
+    </picture>
+    <video id="hero-video" muted loop playsinline preload="none"></video>
+  </div>
+  <div class="hero-copy">
+    <h1 class="font-display text-primary font-bold">EVERY MOMENT,<br/>A MASTERPIECE</h1>
+    <p class="text-body-lg text-on-surface max-w-xl">
+      Cinematic photography and videography for the people of Acadiana — weddings, portraits, events, and brands.<span class="hidden md:inline"> Light, story, and detail, treated like art.</span>
     </p>
-    <div class="flex flex-col md:flex-row gap-5">
-      <a href="#builder" class="bg-primary text-on-primary text-label-caps px-10 py-5 hover:bg-primary/90 transition-all active:scale-95">BUILD YOUR PACKAGE</a>
-      <a href="#gallery" class="border border-outline-variant text-on-surface text-label-caps px-10 py-5 glass-panel hover:border-primary transition-all">EXPLORE THE WORK</a>
+    <div class="flex flex-wrap gap-4">
+      <a href="#builder" class="w-full sm:w-auto text-center bg-primary text-on-primary text-label-caps px-8 py-5 hover:bg-primary/90 transition-all active:scale-95">BUILD YOUR PACKAGE</a>
+      <a href="#film" class="w-full sm:w-auto text-center border border-on-surface/40 text-on-surface text-label-caps px-8 py-5 bg-black/30 hover:border-primary transition-all">WATCH A WEDDING FILM</a>
     </div>
   </div>
-  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-    <span class="material-symbols-outlined text-primary">expand_more</span>
-  </div>
+  <button id="hero-pause" type="button" hidden aria-label="Pause background film"><span class="material-symbols-outlined">pause</span></button>
 </header>
+
+<!-- ===== FILM ===== -->
+<section id="film" class="pt-24 md:pt-32 px-5 md:px-20 max-w-container-max mx-auto reveal">
+  <h2 class="font-display text-4xl md:text-headline-lg text-on-surface mb-4">See a wedding day, start to finish</h2>
+  <p class="text-body-md text-on-surface-variant max-w-2xl mb-8">Amanda and Josh's full film: getting ready, the vows, and the dance floor. 20 minutes.</p>
+  <button id="film-play" type="button" class="film-frame group" aria-label="Play Amanda and Josh's wedding film">
+    <img src="assets/film/amanda-josh.jpg" alt="Amanda and Josh in their first dance" loading="lazy"/>
+    <span class="film-badge"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">play_arrow</span></span>
+  </button>
+  <p class="mt-5 text-body-md"><a href="https://www.youtube.com/playlist?list=PLaBGc1dfIKtSF7ybUANh37c_6wV055FfQ" target="_blank" rel="noopener" class="text-primary border-b border-primary/50 hover:border-primary">More wedding films on YouTube</a></p>
+</section>
 
 <!-- ===== GALLERY ===== -->
 <section id="gallery" class="py-24 md:py-32 px-5 md:px-20 max-w-container-max mx-auto reveal">
@@ -183,6 +271,16 @@
     </div>
   </div>
   <div class="masonry-grid" id="gallery-grid"></div>
+</section>
+
+<!-- ===== TITLES ===== -->
+<section id="titles" class="pb-24 md:pb-32 px-5 md:px-20 max-w-container-max mx-auto reveal">
+  <h2 class="font-display text-4xl md:text-headline-lg text-on-surface mb-4">Titles made for each couple</h2>
+  <p class="text-body-md text-on-surface-variant max-w-2xl mb-8">Openings and endings from our wedding films, no two alike.</p>
+  <div class="film-frame">
+    <video id="titles-video" src="assets/film/titles.mp4" poster="assets/film/titles.jpg" muted loop playsinline preload="none" aria-label="Title sequences from past wedding films"></video>
+    <button id="titles-pause" type="button" aria-label="Play title sequences"><span class="material-symbols-outlined">play_arrow</span></button>
+  </div>
 </section>
 
 <!-- ===== SERVICES ===== -->
@@ -276,7 +374,7 @@
         <span id="summary-total" class="font-display text-3xl text-primary">$0</span>
       </div>
       <button id="request-btn" class="w-full mt-6 bg-primary text-on-primary text-label-caps py-4 hover:bg-primary/90 transition-all active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed" disabled>REQUEST THIS PACKAGE</button>
-      <p class="text-[10px] text-outline mt-3 text-center leading-relaxed">An estimate, not a final quote. We'll confirm details on your consultation.</p>
+      <p class="text-[10px] text-outline mt-3 text-center leading-relaxed">An estimate, not a final quote. <span id="travel-note"></span> We'll confirm details on your consultation.</p>
     </aside>
   </div>
   <p class="text-[11px] text-outline mt-10 max-w-3xl">Looking for <a href="order.html" class="text-primary border-b border-primary hover:opacity-80">sports picture-day packages</a> or to <a href="order.html" class="text-primary border-b border-primary hover:opacity-80">purchase an individual photo</a> from an event you attended? Head to the orders page.</p>
@@ -353,15 +451,61 @@
 /* ---------- Year ---------- */
 document.getElementById('year').textContent = new Date().getFullYear();
 
+/* ---------- Mobile menu ---------- */
+(function(){
+  const btn = document.getElementById('nav-toggle'), menu = document.getElementById('mobile-menu'), icon = document.getElementById('nav-toggle-icon');
+  if(!btn) return;
+  function setOpen(open){ menu.classList.toggle('hidden', !open); btn.setAttribute('aria-expanded', open); icon.textContent = open ? 'close' : 'menu'; btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); }
+  btn.addEventListener('click', ()=> setOpen(menu.classList.contains('hidden')));
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=> setOpen(false)));
+})();
+
+/* ---------- Hero film (skipped for reduced motion / data saver) ---------- */
+(function(){
+  const v = document.getElementById('hero-video'), b = document.getElementById('hero-pause');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData)) return;
+  const icon = b.firstElementChild;
+  v.src = matchMedia('(max-width: 768px)').matches ? 'assets/film/hero-square.mp4?v=3' : 'assets/film/hero-wide.mp4?v=3';
+  v.addEventListener('playing', ()=>{ v.classList.add('on'); b.hidden = false; }, {once:true});
+  b.addEventListener('click', ()=>{
+    v.paused ? v.play() : v.pause();
+    icon.textContent = v.paused ? 'play_arrow' : 'pause';
+    b.setAttribute('aria-label', (v.paused ? 'Play' : 'Pause') + ' background film');
+  });
+  v.play().catch(()=>{});   // autoplay blocked: the still photo stays
+})();
+
+/* ---------- Titles reel: loads and plays only while on screen ---------- */
+(function(){
+  const v = document.getElementById('titles-video'), b = document.getElementById('titles-pause');
+  const show = ()=>{
+    b.firstElementChild.textContent = v.paused ? 'play_arrow' : 'pause';
+    b.setAttribute('aria-label', (v.paused ? 'Play' : 'Pause') + ' title sequences');
+  };
+  v.addEventListener('play', show); v.addEventListener('pause', show);
+  let auto = !matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData);
+  b.addEventListener('click', ()=>{ auto = v.paused; v.paused ? v.play() : v.pause(); });
+  new IntersectionObserver(([e])=>{
+    if(!e.isIntersecting) v.pause(); else if(auto) v.play().catch(()=>{});
+  }, {threshold: 0.35}).observe(v);
+})();
+
+/* ---------- Wedding film: YouTube loads only when tapped ---------- */
+document.getElementById('film-play').addEventListener('click', e=>{
+  const box = document.createElement('div'); box.className = 'film-frame playing';
+  box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/Fnjk86nn46E?autoplay=1&rel=0" title="Amanda and Josh\'s wedding film" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+  e.currentTarget.replaceWith(box);
+  const hv = document.getElementById('hero-video'); if(!hv.paused) document.getElementById('hero-pause').click();
+});
+
 /* ---------- Custom cursor ---------- */
 (function(){
   const cur = document.getElementById('cursor');
   if(!cur) return;
   addEventListener('mousemove', e => { cur.style.left = e.clientX+'px'; cur.style.top = e.clientY+'px'; });
-  const grow = () => cur.classList.add('active'), shrink = () => cur.classList.remove('active');
-  document.querySelectorAll('a,button,input,textarea,.opt-card,.addon-card,.group').forEach(el=>{
-    el.addEventListener('mouseenter',grow); el.addEventListener('mouseleave',shrink);
-  });
+  // Delegated, so dynamically rendered builder/concierge elements react too
+  const HOT = 'a,button,input,textarea,.opt-card,.addon-card,.cc-chip,.group';
+  document.addEventListener('mouseover', e => { cur.classList.toggle('active', !!e.target.closest(HOT)); });
 })();
 
 /* ---------- Reveal on scroll ---------- */
@@ -371,6 +515,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 /* ---------- Gallery ---------- */
 const GALLERY = [
   {f:'wedding-couple-formal', t:'In Blue', c:'wedding', tag:'WEDDING', span:'m-tall'},
+  {f:'snow-ring', t:'The Ring, First Snow', c:'wedding', tag:'WEDDING', span:'m-wide', alt:'Wedding ring in its box on fresh snow beside a white calla lily bouquet'},
   {f:'wedding-arch', t:'Under the Arch', c:'wedding', tag:'WEDDING', span:'m-wide'},
   {f:'portrait-graduation', t:'The Graduate', c:'portrait', tag:'PORTRAIT', span:'m-tall'},
   {f:'wedding-bride-bench', t:'The Quiet Moment', c:'wedding', tag:'WEDDING', span:'m-tall'},
@@ -378,6 +523,7 @@ const GALLERY = [
   {f:'portrait-teal-suit', t:'Teal &amp; Stone', c:'portrait', tag:'PORTRAIT', span:'m-wide'},
   {f:'wedding-proposal', t:'She Said Yes', c:'wedding', tag:'ENGAGEMENT', span:'m-tall'},
   {f:'portrait-whitecar', t:'Arrival', c:'portrait', tag:'PORTRAIT', span:'m-tall'},
+  {f:'snow-pavilion', t:'Snow Day at the Pavilion', c:'wedding', tag:'WEDDING', span:'m-wide', alt:'Drone view of the wedding venue covered in snow'},
   {f:'wedding-party', t:'The Whole Party', c:'wedding', tag:'WEDDING', span:'m-wide'},
   {f:'portrait-blackhat', t:'Brim', c:'portrait', tag:'PORTRAIT', span:''},
   {f:'wedding-engagement', t:'Closer', c:'wedding', tag:'ENGAGEMENT', span:''},
@@ -388,7 +534,7 @@ const GALLERY = [
 const grid = document.getElementById('gallery-grid');
 grid.innerHTML = GALLERY.map(g=>`
   <div class="gitem ${g.span} group relative overflow-hidden rounded-lg glass-panel" data-cat="${g.c}">
-    <img src="assets/gallery/${g.f}.jpg" alt="${g.t}" loading="lazy" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000"/>
+    <img src="assets/gallery/${g.f}.jpg" alt="${g.alt||g.t}" loading="lazy" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000"/>
     <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 p-6 flex flex-col justify-end">
       <span class="text-primary text-label-caps mb-1">${g.tag}</span>
       <h3 class="font-display text-2xl text-on-surface">${g.t}</h3>
@@ -403,6 +549,8 @@ document.getElementById('gallery-filters').addEventListener('click', e=>{
 });
 
 /* ---------- PACKAGE BUILDER DATA ---------- */
+/* EDIT HERE when the travel fee is set. Used by the builder and the concierge. */
+const TRAVEL_NOTE = 'Travel outside Acadiana is quoted before you book.';
 const money = n => '$' + n.toLocaleString('en-US');
 const PRICING = {
   wedding: {
@@ -695,6 +843,7 @@ $('contact-form').addEventListener('submit', async e=>{
   }
 });
 
+$('travel-note').textContent = TRAVEL_NOTE;
 renderEvents();
 </script>
 
@@ -707,7 +856,7 @@ renderEvents();
   <span class="text-[12px] tracking-[0.12em] font-bold hidden sm:inline">BUILD MY PACKAGE</span>
 </button>
 
-<div id="cc-panel" role="dialog" aria-label="Booking concierge"
+<div id="cc-panel" role="dialog" aria-modal="true" aria-label="Booking concierge" tabindex="-1"
   class="fixed bottom-6 right-6 z-[61] w-[calc(100vw-2rem)] sm:w-[400px] h-[640px] max-h-[85vh] glass-panel rounded-2xl flex flex-col overflow-hidden">
   <div class="flex items-center justify-between px-5 py-4 border-b border-outline-variant/60 bg-surface-container/60">
     <div class="flex items-center gap-3">
@@ -734,13 +883,16 @@ const CC_CFG = {
   /* TODO: paste your PUBLIC Calendly link (the "Copy link" button on your meeting type).
      Example: 'https://calendly.com/getmonieproductions/consult'  */
   calendly: 'https://calendly.com/REPLACE-WITH-YOUR-LINK',
-  /* Completion perk for building + sending today (value-add, not a discount). */
+  /* Completion perk for building + sending today (value-add, not a discount). Weddings only. */
   incentive: 'a complimentary engagement mini-session',
-  /* Temporary "see the work" proof link (swap for specific clips Mon). */
-  proof: 'https://docs.google.com/document/d/1LQUS4t3Ip2G1G0cDNENUdhojWi25Q78N/edit?usp=sharing',
-  /* Instant phone alert via Telegram. Paste the bot token from @BotFather and your
-     chat ID. Leave as PASTE_... to disable until you're set up. (See setup steps in chat.) */
-  telegram: { token:'8969591896:AAFDgC1CysUnabm_thFEU5ZvM8x9slmQCyk', chatId:'8770163858' }
+  /* "See the work" proof link — points at the public YouTube reel playlist. */
+  proof: 'https://www.youtube.com/playlist?list=PLaBGc1dfIKtSF7ybUANh37c_6wV055FfQ',
+  /* SECURITY: never paste a real bot token here — this file is public, and anyone
+     who reads it can take over the bot. The old token was exposed and has been
+     revoked. To get phone alerts safely, relay through a tiny
+     serverless function (e.g. free Cloudflare Worker) that holds the token server-side,
+     then put that worker URL here instead. Leave as PASTE_... to keep alerts off. */
+  telegram: { token:'PASTE_BOT_TOKEN', chatId:'PASTE_CHAT_ID' }
 };
 
 const CC = (() => {
@@ -759,8 +911,10 @@ const CC = (() => {
   function loadSaved(){ try{ const r=localStorage.getItem(SAVE); return r?JSON.parse(r):null; }catch(e){ return null; } }
 
   function open(){ panel().classList.add('open'); $id('cc-fab').style.display='none'; track('open');
+    panel().focus();
     if(!state.started){ state.started=true; boot(); } }
-  function close(){ panel().classList.remove('open'); $id('cc-fab').style.display=''; }
+  function close(){ panel().classList.remove('open'); $id('cc-fab').style.display=''; $id('cc-fab').focus(); }
+  addEventListener('keydown', e=>{ if(e.key==='Escape' && panel().classList.contains('open')) close(); });
   function toggle(){ panel().classList.contains('open')?close():open(); }
   function scrollDown(){ const s=scroll(); s.scrollTop=s.scrollHeight; }
   function progress(p){ $id('cc-progress-bar').style.width=p+'%'; }
@@ -774,7 +928,7 @@ const CC = (() => {
       b.innerHTML='<div class="bg-surface-container-high text-on-surface text-[14px] leading-relaxed rounded-2xl rounded-tl-sm px-4 py-3 max-w-[90%]">'+html+'</div>';
       scroll().appendChild(b); scrollDown(); res(); }, delay); }); }
   function user(text){ const b=document.createElement('div'); b.className='cc-bubble flex justify-end';
-    b.innerHTML='<div class="bg-primary text-on-primary text-[14px] rounded-2xl rounded-tr-sm px-4 py-3 max-w-[85%]">'+text+'</div>';
+    b.innerHTML='<div class="bg-primary text-on-primary text-[14px] rounded-2xl rounded-tr-sm px-4 py-3 max-w-[85%]">'+esc(text)+'</div>';
     scroll().appendChild(b); scrollDown(); }
   function clearInput(){ inputBar().innerHTML=''; }
   function chips(items){ clearInput(); items.forEach(it=>{ const c=document.createElement('button');
@@ -850,7 +1004,7 @@ const CC = (() => {
   }
   async function afterTier(){
     const t=tier(), sep=separately();
-    let msg='Smart pick. 👌 Your <b>'+money(t.base)+'</b> base isn\'t just the shoot — it includes your <b>consultation</b>, <b>'+t.deliver+'</b>, full <b>professional editing</b> (color, audio & retouching), and <b>online delivery</b>. No hidden fees, ever.';
+    let msg='Smart pick. 👌 Your <b>'+money(t.base)+'</b> base isn\'t just the shoot — it includes your <b>consultation</b>, <b>'+t.deliver+'</b>, full <b>professional editing</b> (color, audio & retouching), and <b>online delivery</b>. '+TRAVEL_NOTE;
     if(sep && sep>t.base) msg+='<br><br>💡 Booked separately, photo + video would run about <b>'+money(sep)+'</b> — your bundle saves you <b>'+money(sep-t.base)+'</b>.';
     await bot(msg);
     // bundle upsell for single-service
@@ -909,7 +1063,7 @@ const CC = (() => {
     chips([{label:'Yes, set a budget', cls:'!border-primary !text-primary', onClick:()=>budgetMode(true)},{label:'No thanks', onClick:()=>askAddons()}]); }
   async function budgetMode(ask){ track('budget'); user('Set a budget');
     await bot('What\'s the most you\'d like to spend? (Just a number — I\'ll get you as close as possible.)');
-    textInput('e.g. 3000', v=>{ const cap=parseInt(v.replace(/[^0-9]/g,''),10); if(!cap){ askAddons(); return; } user(money(cap)); buildToBudget(cap); },'text'); }
+    textInput('e.g. 3000', v=>{ const cap=parseInt(v.toLowerCase().replace(/(\d)\s*k\b/,'$1000').replace(/[^0-9]/g,''),10); if(!cap){ askAddons(); return; } user(money(cap)); buildToBudget(cap); },'text'); }
   async function buildToBudget(cap){
     const tiers=svc().tiers.slice().sort((a,b)=>a.base-b.base);
     let chosen=tiers.filter(t=>t.base<=cap).pop()||tiers[0];
@@ -980,20 +1134,22 @@ const CC = (() => {
       notifyTelegram('🔔 New '+ev().label+' inquiry — '+(state.name||'client')+' · '+money(total())+' · '+(state.date||'date TBD')+'. Details in email.'); }
     catch(e){ await bot('Hmm, that didn\'t go through. You can email us directly at <a href="mailto:getmonieproductions@gmail.com" class="text-primary border-b border-primary">getmonieproductions@gmail.com</a> — your quote is above.'); return; }
     await bot('Done, '+esc(state.name||'')+'! 🎉 Your package is in Monie\'s inbox and you\'ll hear back within a day.');
-    await bot('🎁 Because you built &amp; sent today, your consultation includes <b>'+CC_CFG.incentive+'</b>. We\'ll set it up when we talk.',520);
+    if(state.event==='wedding') await bot('🎁 Because you built &amp; sent today, your consultation includes <b>'+CC_CFG.incentive+'</b>. We\'ll set it up when we talk.',520);
     await bot('Want to lock in a quick consult now?');
-    chips([
-      {label:'<span class="material-symbols-outlined align-middle text-[16px] mr-1">event</span>Book my consult', full:true, cls:'!border-primary !text-primary', onClick:()=>{ track('call'); window.open(CC_CFG.calendly,'_blank','noopener'); }},
-      {label:'Email me my quote too', onClick:()=>emailQuote(true)},
-      {label:'I\'m all set', onClick:()=>{ user('All set'); bot('Wonderful — talk soon! 💛'); clearInput(); }}
-    ]);
+    const hasCal = CC_CFG.calendly && !/REPLACE/i.test(CC_CFG.calendly);
+    const opts = [];
+    if(hasCal) opts.push({label:'<span class="material-symbols-outlined align-middle text-[16px] mr-1">event</span>Book my consult', full:true, cls:'!border-primary !text-primary', onClick:()=>{ track('call'); window.open(CC_CFG.calendly,'_blank','noopener'); }});
+    else opts.push({label:'<span class="material-symbols-outlined align-middle text-[16px] mr-1">call</span>Call or text 337-356-2331', full:true, cls:'!border-primary !text-primary', onClick:()=>{ track('call'); location.href='tel:+13373562331'; }});
+    opts.push({label:'Email me my quote too', onClick:()=>emailQuote(true)});
+    opts.push({label:'I\'m all set', onClick:()=>{ user('All set'); bot('Wonderful — talk soon! 💛'); clearInput(); }});
+    chips(opts);
   }
   async function emailQuote(after){ if(state.email && after){ /* already have it */ }
     if(!state.email){ await bot('Sure — what email should I send your quote to?'); textInput('you@email.com',async v=>{ state.email=v; user(v); await doEmailQuote(); },'email'); return; }
     await doEmailQuote(); }
   async function doEmailQuote(){ await bot('Sending your quote…',250);
     try{ await postFormspree('\n\n[Customer requested a copy of this quote.]'); track('quote-email'); save();
-      await bot('Sent! 📩 Check '+esc(state.email)+' — and we\'ve got it on our end too, so reach out anytime.'); }
+      await bot('Done! 📩 Your quote is with Monie, who\'ll email a copy to '+esc(state.email)+' shortly.'); }
     catch(e){ await bot('Couldn\'t send just now, but your quote is saved above. Email us at getmonieproductions@gmail.com anytime.'); }
   }
   async function askFAQ(){ await bot('Happy to help — what would you like to know?');
@@ -1001,8 +1157,8 @@ const CC = (() => {
       ['Deposit & payment','A 30% non-refundable retainer books your date; the balance is due two weeks before. We\'ll walk through timing on your consult.'],
       ['Do we get RAW files?','Every file we deliver is fully edited (color, audio, retouching) — that\'s the art you\'re paying for. We don\'t hand off RAW/unedited files.'],
       ['How fast is delivery?','Weddings land in about 4–6 weeks, portraits in 1–3. Need it sooner? Add Rush delivery.'],
-      ['Do you travel?','We\'re based in Acadiana and cover the area; longer distances may add a small travel fee — we\'ll confirm on your consult.'],
-      ['What\'s always included?','Every base includes your consultation, the shoot, a capped edited gallery/film, full pro editing, and online delivery — no hidden fees.']
+      ['Do you travel?','We\'re based in Acadiana and cover the area; longer distances may add a travel fee. '+TRAVEL_NOTE],
+      ['What\'s always included?','Every base includes your consultation, the shoot, a capped edited gallery/film, full pro editing, and online delivery. '+TRAVEL_NOTE]
     ];
     const items=Q.map(q=>({label:q[0], full:true, onClick:async()=>{ user(q[0]); await bot(q[1]);
       if(q[0]==='Deposit & payment'){ state.priceSensitive=true; }

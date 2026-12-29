@@ -1,3 +1,6 @@
 .DS_Store
 *.log
 node_modules/
+
+# local prototype, superseded by the concierge inside index.html
+concierge-prototype.html
