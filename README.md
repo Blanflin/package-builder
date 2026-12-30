@@ -30,7 +30,7 @@ To change a price, edit the `PRICING` object near the bottom of `index.html`.
 
 ## Contact
 
-- Email: getmonieproductions@gmail.com · Phone: 337-356-2331
+- Email: getmonieproductions@gmail.com · Phone: 337-447-4103
 - Social: Facebook / Instagram (@qmoniep) / YouTube — linked in the footer
 - The inquiry form posts to Formspree (`/f/xyzwqnyo`) via AJAX, with the built package summary + total attached as hidden fields.
 
