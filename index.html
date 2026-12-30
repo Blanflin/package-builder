@@ -128,8 +128,10 @@
   .hero-film::after { content: ""; position: absolute; inset: 0;
     background: linear-gradient(to top, #0d0d0d 0%, rgba(13,13,13,.78) 32%, rgba(13,13,13,.12) 68%, rgba(13,13,13,.25) 100%),
                 linear-gradient(to right, rgba(13,13,13,.6), transparent 62%); }
-  .hero-copy { position: relative; width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 5rem 3.25rem; display: grid; gap: 1.25rem; }
+  .hero-copy { position: relative; width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 calc(7rem + clamp(150px, 18vw, 240px)) 3.25rem 5rem; display: grid; gap: 1.25rem; }
   .hero-copy h1 { font-size: clamp(2.5rem, 5vw, 5rem); line-height: .98; letter-spacing: -.02em; }
+  .hero-logo { position: absolute; z-index: 1; right: max(5rem, calc(50% - 720px + 5rem)); bottom: 5.5rem; width: clamp(150px, 18vw, 240px); padding: .75rem; border-radius: 8px; }
+  .hero-logo img { display: block; width: 100%; border-radius: 4px; filter: drop-shadow(0 0 18px rgba(231,191,154,.35)); }
   #hero-pause, #titles-pause { position: absolute; right: 1.25rem; top: 1.25rem; width: 44px; height: 44px; border-radius: 50%; color: #e2e2e2; background: rgba(0,0,0,.45); border: 1px solid rgba(226,226,226,.3); }
   #hero-pause:hover, #titles-pause:hover { border-color: #e7bf9a; color: #e7bf9a; }
   .film-frame { position: relative; display: block; width: 100%; aspect-ratio: 1280 / 616; overflow: hidden; border-radius: 8px; background: #000; }
@@ -145,6 +147,8 @@
     .hero-film { -webkit-mask-image: linear-gradient(to top, transparent 4%, #000 40%); mask-image: linear-gradient(to top, transparent 4%, #000 40%); }
     .hero-film::after { background: none; }
     .hero-copy { padding: 0 1.25rem 1rem; margin-top: -2.25rem; gap: 1.1rem; }
+    .hero-logo { position: relative; right: auto; bottom: auto; width: 104px; padding: .4rem; margin: -9.75rem 0 1rem 1.25rem; }
+    .hero-logo + .hero-copy { margin-top: 0; }
     .film-badge { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
     .film-badge .material-symbols-outlined { font-size: 38px; }
   }
@@ -231,6 +235,7 @@
     </picture>
     <video id="hero-video" muted loop playsinline preload="none"></video>
   </div>
+  <div class="hero-logo glass-panel"><img src="assets/logo/gm-collage.jpg" width="424" height="760" alt="Get Monie Productions logo over a collage of past clients"/></div>
   <div class="hero-copy">
     <h1 class="font-display text-primary font-bold">EVERY MOMENT,<br/>A MASTERPIECE</h1>
     <p class="text-body-lg text-on-surface max-w-xl">
@@ -407,6 +412,7 @@
       <a href="tel:+13374474103" class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2"><span class="material-symbols-outlined text-base text-primary">call</span>337-447-4103</a>
     </div>
     <form id="contact-form" action="https://formspree.io/f/xyzwqnyo" method="POST" class="space-y-5 text-left">
+      <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true"/>
       <input type="hidden" name="package_summary" id="hidden-summary"/>
       <input type="hidden" name="estimated_total" id="hidden-total"/>
       <div class="grid md:grid-cols-2 gap-5">

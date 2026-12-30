@@ -86,6 +86,7 @@
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-8" id="sports-grid"></div>
 
   <form id="sports-form" action="https://formspree.io/f/xzzrljbw" method="POST" class="glass-panel rounded-lg p-7 max-w-3xl">
+    <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true"/>
     <input type="hidden" name="request_type" value="Sports Picture-Day Order"/>
     <input type="hidden" name="selected_sports_package" id="sports-pkg-field"/>
     <input type="hidden" name="badge_tags_addon" id="badge-field" value="No"/>
@@ -115,6 +116,7 @@
   <div class="flex items-center gap-3 mb-3"><span class="material-symbols-outlined text-primary text-3xl">image_search</span><h2 class="font-display text-3xl text-on-surface">Request an Individual Photo</h2></div>
   <p class="text-body-md text-on-surface-variant mb-8 max-w-3xl">Were you photographed at one of our events? Request your shot here. <span class="text-on-surface">$10</span> for an individual photo (1 person), <span class="text-on-surface">$20</span> for a group photo (2 or more).</p>
   <form id="photo-request-form" action="https://formspree.io/f/xzzrljbw" method="POST" class="glass-panel rounded-lg p-7 max-w-3xl">
+    <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true"/>
     <input type="hidden" name="request_type" value="Individual Photo Request"/>
     <input type="hidden" name="estimated_price" id="photo-price-field"/>
     <div class="grid md:grid-cols-2 gap-5">
