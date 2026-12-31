@@ -80,6 +80,7 @@
     }
   }
 </script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
 <style>
   html { scroll-behavior: smooth; }
   body {
@@ -157,6 +158,50 @@
     #gallery-grid img { filter: none; }
     #gallery-grid .gitem > div { opacity: 1; background: linear-gradient(to top, rgba(0,0,0,.75), transparent 40%); padding: 1rem; }
   }
+  /* ===== Gallery walk (assets/walk.js) ===== */
+  #walk, .walk-on #gallery-wrap, .walk-on #titles { display: none; }
+  .walk-on #walk { display: block; position: relative; height: 640vh; margin-bottom: 6rem; }
+  .walk-on #gallery { padding-bottom: 0; }
+  #walk-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #0d0d0d; }
+  #walk-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.2s ease; }
+  #walk-canvas.on { opacity: 1; }
+  #walk-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to top, rgba(13,13,13,.92), transparent 34%), linear-gradient(to bottom, #0d0d0d 60px, transparent 150px); }
+  .walk-ui { position: absolute; z-index: 1; left: max(5rem, calc(50% - 720px + 5rem)); }
+  #walk-rooms { top: 104px; right: max(5rem, calc(50% - 720px + 5rem)); display: flex; justify-content: space-between; gap: 1rem; }
+  #walk-rooms button { padding: .75rem 0; margin-right: 1.75rem; color: #d3c4b8; background: linear-gradient(#e7bf9a, #e7bf9a) no-repeat 0 calc(100% - 6px) / 0 1px; transition: color .2s ease, background-size .3s ease; }
+  #walk-rooms button:last-child { margin-right: 0; }
+  #walk-rooms button:hover, #walk-rooms button[aria-current="true"] { color: #e7bf9a; }
+  #walk-rooms button[aria-current="true"] { background-size: 100% 1px; }
+  #walk-card { bottom: 2.25rem; max-width: min(34rem, calc(100% - 7rem)); }
+  .walk-round { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; color: #e2e2e2; background: rgba(13,13,13,.55); border: 1px solid rgba(226,226,226,.3); transition: color .2s ease, border-color .2s ease; }
+  .walk-round:hover { color: #e7bf9a; border-color: #e7bf9a; }
+  .walk-act { padding: 0 1.25rem; height: 48px; display: inline-flex; align-items: center; border: 1px solid rgba(231,191,154,.6); color: #e7bf9a; background: rgba(13,13,13,.55); transition: background .2s ease; }
+  .walk-act:hover { background: rgba(231,191,154,.14); }
+  .walk-act.solid { background: #e7bf9a; color: #432b11; border-color: #e7bf9a; }
+  .walk-act.solid:hover { background: #f0cfaf; }
+  .walk-act[hidden], .walk-round[hidden] { display: none; }
+  #walk-look b { font-weight: inherit; } #walk-look span { display: none; }
+  @media (max-width: 768px) {
+    .walk-ui { left: 1.25rem; }
+    #walk-rooms { top: 82px; right: 1.25rem; gap: .25rem; }
+    #walk-rooms button { margin-right: .7rem; font-size: 10px; letter-spacing: .08em; padding: .9rem 0; }
+    #walk-card { bottom: 1.5rem; max-width: calc(100% - 2.5rem); }  /* its round buttons share a row with the GET A PRICE pill */
+    #walk-card > div { gap: .5rem; }
+    #walk-look { width: 48px; padding: 0; justify-content: center; border-radius: 50%; } #walk-look b { display: none; } #walk-look span { display: block; }
+    #walk-book { order: -1; flex: 0 0 100%; justify-content: center; margin-bottom: .25rem; } #walk-book, #walk-book:hover { background: rgba(13,13,13,.7); color: #e7bf9a; border-color: rgba(231,191,154,.6); }
+    .walk-act { padding: 0 .9rem; font-size: 11px; letter-spacing: .1em; }
+  }
+  @media (max-width: 350px) { #walk-card { bottom: 5.25rem; } #walk-title { font-size: 1.25rem; line-height: 1.5rem; margin: 0; } #walk-note { display: none; } }
+  @media (max-height: 500px) { #walk-title { font-size: 1.25rem; line-height: 1.5rem; } #walk-note { display: none; } #walk-card { bottom: 1rem; } }
+  /* Film poster rises upright like a screen as it scrolls in; the hero logo leans toward the pointer */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      #film-play { animation: screen-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+      @keyframes screen-rise { from { transform: perspective(1400px) rotateX(26deg) scale(.9); } to { transform: perspective(1400px) rotateX(0) scale(1); } }
+    }
+    .hero-logo { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  }
   /* Builder */
   .opt-card { transition: all 0.25s ease; cursor: pointer; }
   .opt-card[aria-pressed="true"], .opt-card.sel {
@@ -184,8 +229,14 @@
   @keyframes cc-blink{ 0%,80%,100%{ opacity:.3; } 40%{ opacity:1; } }
   #cc-fab{ animation:cc-pulse 3.5s ease-in-out infinite; }
   @keyframes cc-pulse{ 0%,100%{ box-shadow:0 0 0 0 rgba(231,191,154,.35);} 50%{ box-shadow:0 0 0 12px rgba(231,191,154,0);} }
+  /* Phones: just the icon over the opening screen (its buttons sit there), then it opens into the full label */
+  #cc-fab-text{ max-width:9rem; transition:max-width .6s cubic-bezier(.2,.8,.2,1), opacity .4s ease; }
+  @media (max-width:640px){ #cc-fab{ transition:all .5s cubic-bezier(.2,.8,.2,1); } .at-top #cc-fab{ gap:0; padding-left:.75rem; padding-right:.75rem; } .at-top #cc-fab-text{ max-width:0; opacity:0; } }
+  @media (max-width:380px){ #cc-fab-text{ letter-spacing:.05em; } }
+  #cc-nudge{ bottom:5.5rem; width:min(18.5rem, calc(100vw - 3rem)); animation:cc-rise .6s ease both; }
+  #cc-nudge[hidden]{ display:none; }
   @media (max-width:640px){ #cc-panel{ inset:0; width:100vw !important; height:100dvh !important; max-height:none !important; border-radius:0 !important; bottom:0 !important; right:0 !important; } }
-  @media (prefers-reduced-motion: reduce){ #cc-panel,.cc-bubble,#cc-fab{ animation:none !important; transition:opacity .2s ease !important; } }
+  @media (prefers-reduced-motion: reduce){ #cc-panel,.cc-bubble,#cc-fab,#cc-fab-text,#cc-nudge{ animation:none !important; transition:opacity .2s ease !important; } }
 </style>
 <!-- Privacy-friendly analytics -->
 <script data-goatcounter="https://gmproductions.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -261,8 +312,8 @@
 </section>
 
 <!-- ===== GALLERY ===== -->
-<section id="gallery" class="py-24 md:py-32 px-5 md:px-20 max-w-container-max mx-auto reveal">
-  <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+<section id="gallery" class="pt-24 md:pt-32 pb-12 px-5 md:px-20 max-w-container-max mx-auto reveal">
+  <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
     <div class="max-w-xl">
       <span class="text-primary text-label-caps block mb-4">SELECTED WORKS</span>
       <h2 class="font-display text-4xl md:text-headline-lg text-on-surface mb-4">THE PORTFOLIO</h2>
@@ -274,10 +325,35 @@
       <button class="filter-btn text-label-caps px-5 py-2 border border-outline-variant text-on-surface-variant hover:border-primary transition" data-filter="wedding">WEDDINGS</button>
       <button class="filter-btn text-label-caps px-5 py-2 border border-outline-variant text-on-surface-variant hover:border-primary transition" data-filter="portrait">PORTRAITS</button>
       <button class="filter-btn text-label-caps px-5 py-2 border border-outline-variant text-on-surface-variant hover:border-primary transition" data-filter="event">EVENTS</button>
+      <button id="walk-toggle" type="button" hidden class="text-label-caps px-5 py-2 text-primary border-b border-primary/50 hover:border-primary transition">VIEW AS GRID</button>
     </div>
   </div>
-  <div class="masonry-grid" id="gallery-grid"></div>
 </section>
+<div id="walk">
+  <div id="walk-stage" role="region" aria-label="Gallery walk">
+    <canvas id="walk-canvas" role="img" aria-label="A gallery hall with framed photos on both sides, leading to a screening room"></canvas>
+    <div id="walk-rooms" class="walk-ui text-label-caps">
+      <div>
+        <button type="button" data-room="wedding" aria-current="true">WEDDINGS</button><button type="button" data-room="portrait">PORTRAITS</button><button type="button" data-room="event">EVENTS</button><button type="button" data-room="film">FILMS</button>
+      </div>
+      <button type="button" id="walk-skip">SKIP</button>
+    </div>
+    <div id="walk-card" class="walk-ui">
+      <h3 id="walk-title" class="font-display text-3xl md:text-4xl text-on-surface mb-2" aria-live="polite">Walk the gallery</h3>
+      <p id="walk-note" class="text-body-md text-on-surface-variant mb-5">Scroll to step inside.</p>
+      <div class="flex flex-wrap gap-3">
+        <button type="button" id="walk-prev" class="walk-round" hidden aria-label="Previous photo"><span class="material-symbols-outlined">chevron_left</span></button>
+        <button type="button" id="walk-next" class="walk-round" aria-label="Next photo"><span class="material-symbols-outlined">chevron_right</span></button>
+        <button type="button" id="walk-pause" class="walk-round" hidden aria-label="Pause title sequences"><span class="material-symbols-outlined">pause</span></button>
+        <button type="button" id="walk-look" class="walk-act text-label-caps" hidden><span class="material-symbols-outlined">zoom_in</span><b>LOOK CLOSER</b></button>
+        <button type="button" id="walk-book" class="walk-act solid text-label-caps" hidden></button>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="gallery-wrap" class="pb-24 md:pb-32 px-5 md:px-20 max-w-container-max mx-auto">
+  <div class="masonry-grid" id="gallery-grid"></div>
+</div>
 
 <!-- ===== TITLES ===== -->
 <section id="titles" class="pb-24 md:pb-32 px-5 md:px-20 max-w-container-max mx-auto reveal">
@@ -520,23 +596,23 @@ const io = new IntersectionObserver((es)=>es.forEach(e=>{ if(e.isIntersecting){ 
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
 /* ---------- Gallery ---------- */
-const GALLERY = [
-  {f:'wedding-couple-formal', t:'In Blue', c:'wedding', tag:'WEDDING', span:'m-tall'},
-  {f:'snow-ring', t:'The Ring, First Snow', c:'wedding', tag:'WEDDING', span:'m-wide', alt:'Wedding ring in its box on fresh snow beside a white calla lily bouquet'},
-  {f:'wedding-arch', t:'Under the Arch', c:'wedding', tag:'WEDDING', span:'m-wide'},
-  {f:'portrait-graduation', t:'The Graduate', c:'portrait', tag:'PORTRAIT', span:'m-tall'},
-  {f:'wedding-bride-bench', t:'The Quiet Moment', c:'wedding', tag:'WEDDING', span:'m-tall'},
-  {f:'event-lounge', t:'After Hours', c:'event', tag:'EVENT', span:'m-tall'},
-  {f:'portrait-teal-suit', t:'Teal &amp; Stone', c:'portrait', tag:'PORTRAIT', span:'m-wide'},
-  {f:'wedding-proposal', t:'She Said Yes', c:'wedding', tag:'ENGAGEMENT', span:'m-tall'},
-  {f:'portrait-whitecar', t:'Arrival', c:'portrait', tag:'PORTRAIT', span:'m-tall'},
-  {f:'snow-pavilion', t:'Snow Day at the Pavilion', c:'wedding', tag:'WEDDING', span:'m-wide', alt:'Drone view of the wedding venue covered in snow'},
-  {f:'wedding-party', t:'The Whole Party', c:'wedding', tag:'WEDDING', span:'m-wide'},
-  {f:'portrait-blackhat', t:'Brim', c:'portrait', tag:'PORTRAIT', span:''},
-  {f:'wedding-engagement', t:'Closer', c:'wedding', tag:'ENGAGEMENT', span:''},
-  {f:'portrait-studio', t:'Composed', c:'portrait', tag:'PORTRAIT', span:''},
-  {f:'wedding-backtoback', t:'Two as One', c:'wedding', tag:'WEDDING', span:'m-tall'},
-  {f:'event-first-birthday', t:'Year One', c:'event', tag:'EVENT', span:'m-wide'}
+const GALLERY = [   // w,h = photo size in pixels (the 3D hall cuts its frames from these)
+  {f:'wedding-couple-formal', w:788, h:1400, t:'In Blue', c:'wedding', tag:'WEDDING', span:'m-tall'},
+  {f:'snow-ring', w:1400, h:934, t:'The Ring, First Snow', c:'wedding', tag:'WEDDING', span:'m-wide', alt:'Wedding ring in its box on fresh snow beside a white calla lily bouquet'},
+  {f:'wedding-arch', w:1400, h:908, t:'Under the Arch', c:'wedding', tag:'WEDDING', span:'m-wide'},
+  {f:'portrait-graduation', w:788, h:1400, t:'The Graduate', c:'portrait', tag:'PORTRAIT', span:'m-tall'},
+  {f:'wedding-bride-bench', w:934, h:1400, t:'The Quiet Moment', c:'wedding', tag:'WEDDING', span:'m-tall'},
+  {f:'event-lounge', w:1082, h:1400, t:'After Hours', c:'event', tag:'EVENT', span:'m-tall'},
+  {f:'portrait-teal-suit', w:1400, h:931, t:'Teal &amp; Stone', c:'portrait', tag:'PORTRAIT', span:'m-wide'},
+  {f:'wedding-proposal', w:934, h:1400, t:'She Said Yes', c:'wedding', tag:'ENGAGEMENT', span:'m-tall'},
+  {f:'portrait-whitecar', w:1120, h:1400, t:'Arrival', c:'portrait', tag:'PORTRAIT', span:'m-tall'},
+  {f:'snow-pavilion', w:1400, h:674, t:'Snow Day at the Pavilion', c:'wedding', tag:'WEDDING', span:'m-wide', alt:'Drone view of the wedding venue covered in snow'},
+  {f:'wedding-party', w:1400, h:933, t:'The Whole Party', c:'wedding', tag:'WEDDING', span:'m-wide'},
+  {f:'portrait-blackhat', w:934, h:1400, t:'Brim', c:'portrait', tag:'PORTRAIT', span:''},
+  {f:'wedding-engagement', w:934, h:1400, t:'Closer', c:'wedding', tag:'ENGAGEMENT', span:''},
+  {f:'portrait-studio', w:934, h:1400, t:'Composed', c:'portrait', tag:'PORTRAIT', span:''},
+  {f:'wedding-backtoback', w:933, h:1400, t:'Two as One', c:'wedding', tag:'WEDDING', span:'m-tall'},
+  {f:'event-first-birthday', w:1400, h:934, t:'Year One', c:'event', tag:'EVENT', span:'m-wide'}
 ];
 const grid = document.getElementById('gallery-grid');
 grid.innerHTML = GALLERY.map(g=>`
@@ -553,7 +629,72 @@ document.getElementById('gallery-filters').addEventListener('click', e=>{
   b.classList.add('border-primary','text-primary'); b.classList.remove('border-outline-variant','text-on-surface-variant');
   const f = b.dataset.filter;
   document.querySelectorAll('.gitem').forEach(it=>{ it.style.display = (f==='all'||it.dataset.cat===f)?'':'none'; });
+  if(walkOn()) Walk.go(f);
 });
+
+/* ---------- Gallery walk: 3D hall, with the grid one tap away ---------- */
+const walkOn = ()=> document.documentElement.classList.contains('walk-on');
+const Walk = (function(){
+  const el = id => document.getElementById(id), root = document.documentElement, toggle = el('walk-toggle');
+  const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData);
+  const FILM_ROOM = {title:'Titles made for each couple', note:'Openings and endings from our wedding films, no two alike.'};
+  let api = null, loading = null, now = {}, pending = null;
+  let ok = false; try { ok = !!document.createElement('canvas').getContext('webgl2'); } catch(e){}
+
+  function show(on){ root.classList.toggle('walk-on', on); toggle.textContent = on ? 'VIEW AS GRID' : 'WALK THE GALLERY'; }
+  function fail(){ ok = false; show(false); toggle.hidden = true; }
+  function spot(s){
+    now = s;
+    el('walk-title').innerHTML = s.film ? FILM_ROOM.title : s.start ? 'Walk the gallery' : s.door || s.photo.t;
+    el('walk-note').textContent = s.film ? FILM_ROOM.note : s.door ? 'Scroll to step inside.' : s.photo.tag.charAt(0) + s.photo.tag.slice(1).toLowerCase();
+    el('walk-look').hidden = !s.photo; el('walk-look').setAttribute('aria-label', s.focused ? 'Step back' : 'Look closer'); el('walk-look').lastElementChild.textContent = s.focused ? 'STEP BACK' : 'LOOK CLOSER'; el('walk-look').firstElementChild.textContent = s.focused ? 'zoom_out' : 'zoom_in';
+    el('walk-book').hidden = !(s.focused || s.film);
+    el('walk-book').textContent = s.film ? 'WATCH A WEDDING FILM' : s.photo ? 'BUILD ' + (s.photo.c === 'event' ? 'AN ' : 'A ') + s.photo.c.toUpperCase() + ' PACKAGE' : '';
+    el('walk-pause').hidden = !s.film; el('walk-next').hidden = !!s.film; el('walk-prev').hidden = s.start;
+    document.querySelectorAll('[data-room]').forEach(b=> b.setAttribute('aria-current', b.dataset.room === s.room));
+  }
+  async function load(){
+    try {
+      const { mountWalk } = await import('./assets/walk.js?v=2');
+      const video = Object.assign(document.createElement('video'), {muted:true, loop:true, playsInline:true, preload:'none'});
+      api = await mountWalk({ walk:el('walk'), stage:el('walk-stage'), canvas:el('walk-canvas'), photos:GALLERY,
+        rooms:[{id:'wedding',name:'Weddings'},{id:'portrait',name:'Portraits'},{id:'event',name:'Events'}],
+        film:{ video, src:'assets/film/titles.mp4', auto:!quiet, onState:on=>{ el('walk-pause').firstElementChild.textContent = on ? 'pause' : 'play_arrow'; el('walk-pause').setAttribute('aria-label', (on ? 'Pause' : 'Play') + ' title sequences'); } },
+        onSpot:spot, onFail:fail });
+      el('walk-canvas').classList.add('on');
+      if(pending){ api.room(pending); pending = null; }
+    } catch(e){ console.warn('Gallery walk unavailable, showing the grid.', e); fail(); }
+  }
+  function go(id){ if(api) api.room(id); else { pending = id; el('walk').scrollIntoView(); } }
+
+  if(ok){
+    toggle.hidden = false; show(!quiet);
+    toggle.addEventListener('click', ()=>{ show(!walkOn()); el('gallery').scrollIntoView(); });
+    new IntersectionObserver(([e], me)=>{ if(e.isIntersecting && !loading){ loading = load(); me.disconnect(); } }, {rootMargin:'1200px'}).observe(el('walk'));
+    document.querySelectorAll('[data-room]').forEach(b=> b.addEventListener('click', ()=> go(b.dataset.room)));
+    el('walk-prev').addEventListener('click', ()=> api && api.step(-1));
+    el('walk-next').addEventListener('click', ()=> api && api.step(1));
+    el('walk-look').addEventListener('click', ()=> api && api.look());
+    el('walk-pause').addEventListener('click', ()=> api && api.toggleFilm());
+    el('walk-skip').addEventListener('click', ()=> el('services').scrollIntoView());
+    el('walk-book').addEventListener('click', ()=>{
+      if(now.film){ el('film').scrollIntoView(); const p = el('film-play'); if(p) p.click(); }
+      else document.querySelector(`[data-event="${now.photo.c}"]`).click();
+    });
+    addEventListener('keydown', e=>{ if(e.key === 'Escape' && api) api.leave(); });
+  }
+  return { go };
+})();
+
+/* ---------- Hero logo leans toward the pointer ---------- */
+if(matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) (function(){
+  const hero = document.getElementById('top'), logo = hero.querySelector('.hero-logo');
+  hero.addEventListener('pointermove', e=>{
+    logo.style.setProperty('--ry', ((e.clientX / innerWidth - .5) * 22).toFixed(1) + 'deg');
+    logo.style.setProperty('--rx', ((.5 - e.clientY / innerHeight) * 16).toFixed(1) + 'deg');
+  });
+  hero.addEventListener('pointerleave', ()=>{ logo.style.setProperty('--ry','0deg'); logo.style.setProperty('--rx','0deg'); });
+})();
 
 /* ---------- PACKAGE BUILDER DATA ---------- */
 /* EDIT HERE when the travel fee is set. Used by the builder and the concierge. */
@@ -859,9 +1000,17 @@ renderEvents();
 <!-- ============================================================= -->
 <button id="cc-fab" onclick="CC.toggle()" aria-label="Open the booking concierge"
   class="fixed bottom-6 right-6 z-[60] flex items-center gap-2 bg-primary text-on-primary rounded-full pl-4 pr-5 py-3 shadow-2xl hover:bg-primary/90 transition active:scale-95">
-  <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">auto_awesome</span>
-  <span class="text-[12px] tracking-[0.12em] font-bold hidden sm:inline">BUILD MY PACKAGE</span>
+  <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">chat</span>
+  <span id="cc-fab-text" class="text-[12px] tracking-[0.12em] font-bold whitespace-nowrap overflow-hidden">GET A PRICE</span>
 </button>
+<!-- One quiet note per visit, pointing at the button. Never over the gallery walk. -->
+<div id="cc-nudge" class="fixed right-6 z-[60] glass-panel rounded-2xl" hidden>
+  <button type="button" onclick="CC.open()" class="block text-left pl-5 pr-12 py-4">
+    <span class="font-display text-primary text-lg block mb-1">Want a price?</span>
+    <span class="text-on-surface-variant text-sm leading-relaxed block">Answer a few questions and see what your day would cost.</span>
+  </button>
+  <button type="button" id="cc-nudge-x" aria-label="Dismiss" class="absolute top-0 right-0 w-11 h-11 grid place-items-center text-outline hover:text-primary transition"><span class="material-symbols-outlined text-[20px]">close</span></button>
+</div>
 
 <div id="cc-panel" role="dialog" aria-modal="true" aria-label="Booking concierge" tabindex="-1"
   class="fixed bottom-6 right-6 z-[61] w-[calc(100vw-2rem)] sm:w-[400px] h-[640px] max-h-[85vh] glass-panel rounded-2xl flex flex-col overflow-hidden">
@@ -916,7 +1065,22 @@ const CC = (() => {
   function save(){ try{ localStorage.setItem(SAVE, JSON.stringify({name:state.name,event:state.event,service:state.service,tier:state.tier,addons:[...state.addons],date:state.date,sent:state.sent})); }catch(e){} }
   function loadSaved(){ try{ const r=localStorage.getItem(SAVE); return r?JSON.parse(r):null; }catch(e){ return null; } }
 
-  function open(){ panel().classList.add('open'); $id('cc-fab').style.display='none'; track('open');
+  /* ---- nudge: once per visit, 6 s in and past the opening screen, gone after 14 s; skipped for people who already sent a request ---- */
+  const atTop=()=> scrollY < innerHeight*.45, dock=()=> document.documentElement.classList.toggle('at-top', atTop());
+  addEventListener('scroll', dock, {passive:true}); dock();
+  let nudgeTimer; const nudge=$id('cc-nudge'), NUDGED='gm_nudged';
+  function endNudge(){ nudge.hidden=true; clearTimeout(nudgeTimer); removeEventListener('scroll', checkNudge); try{ sessionStorage.setItem(NUDGED,'1'); }catch(e){} }
+  function checkNudge(){
+    const r=$id('walk').getBoundingClientRect(), walking = r.height && r.top < innerHeight*.6 && r.bottom > innerHeight*.4;
+    if(!nudge.hidden){ if(walking) endNudge(); return; }
+    if(walking || atTop() || panel().classList.contains('open')) return;
+    nudge.hidden=false; track('nudge'); nudgeTimer=setTimeout(endNudge, 14000);
+  }
+  let nudged=(loadSaved()||{}).sent; try{ nudged = nudged || sessionStorage.getItem(NUDGED); }catch(e){}
+  if(!nudged) nudgeTimer=setTimeout(()=>{ addEventListener('scroll', checkNudge, {passive:true}); checkNudge(); }, 6000);
+  $id('cc-nudge-x').addEventListener('click', endNudge);
+
+  function open(){ endNudge(); panel().classList.add('open'); $id('cc-fab').style.display='none'; track('open');
     panel().focus();
     if(!state.started){ state.started=true; boot(); } }
   function close(){ panel().classList.remove('open'); $id('cc-fab').style.display=''; $id('cc-fab').focus(); }

@@ -9,6 +9,8 @@ Single-page site, no build step — just static `index.html` + assets.
 ```
 index.html              # entire site (HTML + Tailwind CDN + inline JS builder engine)
 assets/
+  walk.js                # 3D gallery hall (Three.js from CDN), loaded only near the gallery
+  hall/                  # the hall's rooms and baked light, in a phone (narrow) and desktop (wide) size
   logo/
     gm-monogram.jpg      # nav / footer mark
     gm-logo-full.jpg     # hero logo plaque
